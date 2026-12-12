@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Josefin Sans", "Be Vietnam Pro", sans-serif;
+  --font-sans: "Be Vietnam Pro", "Josefin Sans", system-ui, sans-serif;
+  --color-canvas: #262626;
+  --color-surface: #16171a;
+  --color-surface-elevated: #2e2e2e;
+  --color-surface-hover: #353535;
+  --color-gold: #f5b301;
+  --color-gold-hover: #ffca2c;
+  --color-mint: #7fd1c2;
+  --color-crimson: #c82333;
+  --color-crimson-hover: #dc2f40;
+  --color-info-blue: #0ea5e9;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #262626;
+    color: #e5e7eb;
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Custom sleek dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #16171a;
+}
+::-webkit-scrollbar-thumb {
+  background: #3f3f46;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #f5b301;
+}
+
+/* Scroll-Reveal fadeInUp (matching 3dsblack Waypoints + animate.css) */
+.reveal-hidden {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Seasonal Christmas Snowfall */
+@keyframes snow-fall {
+  0% {
+    transform: translateY(-10vh);
+  }
+  100% {
+    transform: translateY(112vh);
+  }
+}
+
+@keyframes snow-sway {
+  0% {
+    transform: translateX(-16px) rotate(-20deg);
+  }
+  100% {
+    transform: translateX(16px) rotate(20deg);
+  }
+}
+
+.snowflake-outer {
+  position: fixed;
+  top: 0;
+  pointer-events: none;
+  animation-name: snow-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+.snowflake-inner {
+  display: inline-block;
+  color: #ffffff;
+  text-shadow: 0 0 5px rgba(120, 170, 220, 0.85);
+  animation-name: snow-sway;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+  will-change: transform;
+}
+
+/* Flying Santa + Reindeer Sleigh */
+@keyframes sleigh-ltr {
+  0% {
+    transform: translateX(-45vw);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.96;
+  }
+  92% {
+    opacity: 0.96;
+  }
+  100% {
+    transform: translateX(125vw);
+    opacity: 0;
+  }
+}
+
+@keyframes sleigh-rtl {
+  0% {
+    transform: translateX(125vw);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.96;
+  }
+  92% {
+    opacity: 0.96;
+  }
+  100% {
+    transform: translateX(-45vw);
+    opacity: 0;
+  }
+}
+
+@keyframes sleigh-bob {
+  0%, 100% {
+    transform: translateY(0px) rotate(-1.5deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(2deg);
+  }
+}
+
+.sleigh-flight-ltr {
+  animation: sleigh-ltr linear forwards;
+  will-change: transform, opacity;
+}
+
+.sleigh-flight-rtl {
+  animation: sleigh-rtl linear forwards;
+  will-change: transform, opacity;
+}
+
+.sleigh-bob {
+  animation: sleigh-bob 3s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowflake-outer,
+  .snowflake-inner,
+  .sleigh-flight-ltr,
+  .sleigh-flight-rtl,
+  .sleigh-bob {
+    animation: none !important;
+    display: none !important;
+  }
+  .reveal-hidden {
+    opacity: 1;
+    transform: none;
+  }
+}
