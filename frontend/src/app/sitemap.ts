@@ -2,7 +2,9 @@ import type { MetadataRoute } from 'next';
 import { Model3DRepository } from '@/repositories/Model3DRepository';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://3dsvault.demo';
+  const baseUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : 'https://3dsvault.vercel.app';
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: baseUrl, lastModified: new Date(), changeFrequency: 'daily', priority: 1 },
     { url: `${baseUrl}/3dmodels`, lastModified: new Date(), changeFrequency: 'daily', priority: 0.95 },

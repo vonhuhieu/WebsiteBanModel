@@ -48,7 +48,7 @@ export const Model3DMapper = {
     };
   },
 
-  toProductJsonLd(model: Model3D, baseUrl = 'https://3dsvault.demo') {
+  toProductJsonLd(model: Model3D, baseUrl = 'https://3dsvault.vercel.app') {
     return {
       '@context': 'https://schema.org',
       '@type': 'Product',
@@ -71,7 +71,7 @@ export const Model3DMapper = {
     };
   },
 
-  toBreadcrumbJsonLd(model: Model3D, baseUrl = 'https://3dsvault.demo') {
+  toBreadcrumbJsonLd(model: Model3D, baseUrl = 'https://3dsvault.vercel.app') {
     return {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',

@@ -11,8 +11,12 @@ import { FloatingZalo } from '@/components/dungchung/FloatingZalo';
 import { ToastBanner } from '@/components/dungchung/ToastBanner';
 import { SeasonalEffects } from '@/components/dungchung/SeasonalEffects';
 
+const SITE_URL = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  : 'https://3dsvault.vercel.app';
+
 export const metadata: Metadata = {
-  metadataBase: new URL('https://3dsvault.demo'),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: '3DSVAULT | Kho 800,000+ 3D Models Nội Thất & Kiến Trúc Cao Cấp',
     template: '%s | 3DSVAULT',
